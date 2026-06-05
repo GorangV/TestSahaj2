@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sahaj Samadhi Meditation | The Art of Living</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#2b2419;
+    --soft:#6b6354;
+    --cream:#f7f1e7;
+    --paper:#fdfaf4;
+    --gold:#b8893a;
+    --gold-deep:#8a6526;
+    --line:#e3d9c6;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Outfit',sans-serif;
+    color:var(--ink);
+    background:var(--paper);
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1080px;margin:0 auto;padding:0 28px}
+  h1,h2,h3{font-family:'Fraunces',serif;font-weight:500;line-height:1.12;letter-spacing:-0.01em}
+
+  /* HERO */
+  .hero{
+    position:relative;
+    padding:clamp(72px,12vw,150px) 0 clamp(60px,9vw,110px);
+    background:
+      radial-gradient(circle at 78% 18%, rgba(184,137,58,0.12), transparent 45%),
+      linear-gradient(180deg,var(--cream),var(--paper));
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"";position:absolute;inset:0;
+    background-image:radial-gradient(var(--line) 1px,transparent 1px);
+    background-size:26px 26px;opacity:.35;mask-image:linear-gradient(180deg,#000,transparent 70%);
+  }
+  .hero .wrap{position:relative}
+  .eyebrow{
+    font-size:.78rem;letter-spacing:.32em;text-transform:uppercase;
+    color:var(--gold-deep);margin-bottom:26px;font-weight:500;
+  }
+  .hero h1{font-size:clamp(2.6rem,6.5vw,4.7rem);max-width:14ch;margin-bottom:26px}
+  .hero h1 em{font-style:italic;color:var(--gold-deep)}
+  .lede{font-size:clamp(1.05rem,2vw,1.28rem);color:var(--soft);max-width:54ch;font-weight:300}
+  .cta-row{margin-top:42px;display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+  .btn{
+    display:inline-block;background:var(--gold-deep);color:#fff;
+    padding:16px 46px;border-radius:50px;text-decoration:none;
+    font-weight:500;letter-spacing:.04em;font-size:1.02rem;
+    box-shadow:0 12px 30px -10px rgba(138,101,38,.6);
+    transition:transform .25s ease,box-shadow .25s ease,background .25s ease;
+  }
+  .btn:hover{transform:translateY(-3px);background:var(--gold);box-shadow:0 18px 38px -10px rgba(138,101,38,.65)}
+  .meta{font-size:.92rem;color:var(--soft)}
+  .meta strong{color:var(--ink);font-weight:500}
+
+  /* SECTION */
+  section{padding:clamp(56px,8vw,92px) 0}
+  .tag{font-size:.76rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold-deep);margin-bottom:16px}
+  .section-title{font-size:clamp(1.9rem,4vw,2.8rem);max-width:18ch;margin-bottom:22px}
+  .prose{font-size:1.08rem;color:var(--soft);max-width:60ch;font-weight:300}
+  .prose + .prose{margin-top:18px}
+
+  .band{background:var(--cream);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+
+  /* GRID */
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:52px}
+  .card{
+    background:var(--paper);border:1px solid var(--line);border-radius:18px;
+    padding:34px 28px;transition:transform .3s ease,box-shadow .3s ease;
+  }
+  .card:hover{transform:translateY(-5px);box-shadow:0 20px 40px -22px rgba(43,36,25,.3)}
+  .num{font-family:'Fraunces',serif;font-size:1.4rem;color:var(--gold);margin-bottom:14px}
+  .card h3{font-size:1.32rem;margin-bottom:10px}
+  .card p{color:var(--soft);font-size:.98rem;font-weight:300}
+
+  /* STEPS */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:48px}
+  .step{text-align:center;padding:18px}
+  .step .dot{
+    width:54px;height:54px;border-radius:50%;border:1.5px solid var(--gold);
+    color:var(--gold-deep);font-family:'Fraunces',serif;font-size:1.3rem;
+    display:flex;align-items:center;justify-content:center;margin:0 auto 18px;
+  }
+  .step h3{font-size:1.15rem;margin-bottom:8px}
+  .step p{color:var(--soft);font-size:.95rem;font-weight:300}
+
+  /* QUOTE */
+  .quote{text-align:center;max-width:42ch;margin:0 auto}
+  .quote p{font-family:'Fraunces',serif;font-style:italic;font-size:clamp(1.5rem,3.5vw,2.1rem);line-height:1.35;color:var(--ink)}
+  .quote span{display:block;margin-top:24px;font-size:.85rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-deep)}
+
+  /* FINAL CTA */
+  .final{
+    text-align:center;
+    background:
+      radial-gradient(circle at 50% 0%, rgba(184,137,58,0.16), transparent 55%),
+      var(--paper);
+  }
+  .final h2{font-size:clamp(2rem,4.5vw,3rem);margin-bottom:18px}
+  .final .prose{margin:0 auto 8px}
+
+  footer{padding:40px 0;text-align:center;border-top:1px solid var(--line);color:var(--soft);font-size:.88rem}
+  footer .lotus{color:var(--gold);font-size:1.3rem;margin-bottom:8px}
+
+  @media(max-width:760px){
+    .grid,.steps{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="wrap">
+      <p class="eyebrow">The Art of Living &nbsp;·&nbsp; Introductory Program</p>
+      <h1>Effortless meditation for a <em>calmer</em> mind.</h1>
+      <p class="lede">Sahaj Samadhi Meditation is a natural, mantra based practice that lets the mind settle into deep rest, where stress dissolves and clarity, energy and inner peace quietly unfold.</p>
+      <div class="cta-row">
+        <a href="https://aolt.in/1023959" class="btn">Register</a>
+        <span class="meta"><strong>2 hours a day</strong> over 3 days &nbsp;·&nbsp; Guided by a certified teacher</span>
+      </div>
+    </div>
+  </header>
+
+  <section>
+    <div class="wrap">
+      <p class="tag">What it is</p>
+      <h2 class="section-title">An ancient technique, made effortless.</h2>
+      <p class="prose">In Sanskrit, <em>Sahaj</em> means effortless and <em>Samadhi</em> means a state of deep meditation, beyond waking, sleeping and dreaming. Rather than forcing the mind to be still, Sahaj Samadhi uses a personal mantra, a charged subtle sound, that gently carries you into the deepest levels of consciousness.</p>
+      <p class="prose">As you go within, qualities that are already part of you, calmness, clarity, intuition and creativity, begin to surface in everyday life. Anyone can learn it, even with no prior experience, and the benefits are immediate, tangible and cumulative.</p>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <p class="tag">Why practice</p>
+      <h2 class="section-title">Rest that reaches every part of you.</h2>
+      <div class="grid">
+        <div class="card">
+          <div class="num">01</div>
+          <h3>Deep inner peace</h3>
+          <p>Move past mental chatter and repetitive overthinking into a state of profound, settled calm.</p>
+        </div>
+        <div class="card">
+          <div class="num">02</div>
+          <h3>More energy and clarity</h3>
+          <p>Emerge from each meditation rejuvenated, with a sharper, clearer and more focused mind.</p>
+        </div>
+        <div class="card">
+          <div class="num">03</div>
+          <h3>Better wellbeing</h3>
+          <p>A soothed nervous system supports healthier cardiovascular, digestive and respiratory function.</p>
+        </div>
+        <div class="card">
+          <div class="num">04</div>
+          <h3>Your own mantra</h3>
+          <p>Receive a personal mantra that makes meditation easier, deeper and more effective over time.</p>
+        </div>
+        <div class="card">
+          <div class="num">05</div>
+          <h3>Practice on your own</h3>
+          <p>Unlike guided meditations, once you learn the technique you can meditate independently, anywhere.</p>
+        </div>
+        <div class="card">
+          <div class="num">06</div>
+          <h3>Lifetime support</h3>
+          <p>Free local and online refresher sessions help you build and sustain a solid daily practice.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <p class="tag">How it works</p>
+      <h2 class="section-title">Learn in three short days.</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="dot">1</div>
+          <h3>Personal instruction</h3>
+          <p>A certified teacher introduces the practice and gives you your own personal mantra.</p>
+        </div>
+        <div class="step">
+          <div class="dot">2</div>
+          <h3>Guided practice</h3>
+          <p>Small group sessions help you experience the technique and answer your questions.</p>
+        </div>
+        <div class="step">
+          <div class="dot">3</div>
+          <h3>Carry it forward</h3>
+          <p>Leave fully equipped to meditate on your own, with lifetime refresher support.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="quote">
+        <p>"It has helped me wake up feeling more relaxed, productive and happier."</p>
+        <span>Sahaj Samadhi Practitioner</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="final">
+    <div class="wrap">
+      <p class="tag">Begin</p>
+      <h2>Give yourself a few hours of stillness.</h2>
+      <p class="prose">Reserve your place in the next Sahaj Samadhi Meditation workshop and start an effortless practice you will carry for life.</p>
+      <div class="cta-row" style="justify-content:center">
+        <a href="https://aolt.in/1023959" class="btn">Register</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <div class="lotus">&#10047;</div>
+      <p>Sahaj Samadhi Meditation &nbsp;·&nbsp; The Art of Living</p>
+    </div>
+  </footer>
+
+</body>
+</html>
